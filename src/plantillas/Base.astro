@@ -5,10 +5,11 @@ import '../estilos/global.css';
 import '../estilos/secciones.css';
 import { textos, type Idioma } from '../datos/textos';
 import { BOCETO } from '../datos/empresa';
+import { ruta } from '../datos/ruta';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
-const es = new URL('/', Astro.site).href, en = new URL('/en/', Astro.site).href;
+const es = new URL(ruta('/'), Astro.site).href, en = new URL(ruta('/en/'), Astro.site).href;
 ---
 <!doctype html>
 <html lang={idioma}>
@@ -23,7 +24,7 @@ const es = new URL('/', Astro.site).href, en = new URL('/en/', Astro.site).href;
     <link rel="alternate" hreflang="es" href={es} />
     <link rel="alternate" hreflang="en" href={en} />
     <link rel="alternate" hreflang="x-default" href={es} />
-    <link rel="icon" type="image/svg+xml" href="/icono.svg" />
+    <link rel="icon" type="image/svg+xml" href={ruta('/icono.svg')} />
     <script is:inline>
       (function () {
         var d = document.documentElement;

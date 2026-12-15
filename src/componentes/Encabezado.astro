@@ -3,10 +3,11 @@ import { Image } from 'astro:assets';
 import logo from '../imagenes/logo-claro.png';
 import { textos, type Idioma } from '../datos/textos';
 import { empresa } from '../datos/empresa';
+import { ruta } from '../datos/ruta';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
-const otro = idioma === 'es' ? { href: '/en/', lang: 'en' } : { href: '/', lang: 'es' };
+const otro = idioma === 'es' ? { href: ruta('/en/'), lang: 'en' } : { href: ruta('/'), lang: 'es' };
 ---
 <a class="saltar-contenido" href="#contenido">{t.saltarContenido}</a>
 <header class="encabezado" id="encabezado">
