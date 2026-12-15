@@ -1,0 +1,12 @@
+---
+import { textos, type Idioma } from '../datos/textos';
+import { empresa, BOCETO } from '../datos/empresa';
+interface Props { idioma: Idioma }
+const t = textos[Astro.props.idioma];
+---
+<footer class="pie">
+  <nav>{Object.entries(t.menu).map(([id, nombre]) => <a href={`#${id}`}>{nombre}</a>)}</nav>
+  <p class="pie-datos"><a href={empresa.telefono.enlace}>{empresa.telefono.texto}</a><a href={`mailto:${empresa.correo}`}>{empresa.correo}</a></p>
+  <p class="legal">© {new Date().getFullYear()} {empresa.nombre} {t.pie.derechos}</p>
+  {BOCETO && <button type="button" class="de-cero" id="deCero">{t.boceto.deCero}</button>}
+</footer>

@@ -1,0 +1,35 @@
+---
+import Base from './Base.astro';
+import Encabezado from '../componentes/Encabezado.astro';
+import Intro from '../componentes/Intro.astro';
+import Portada from '../componentes/Portada.astro';
+import Servicios from '../componentes/Servicios.astro';
+import Huella from '../componentes/Huella.astro';
+import Compania from '../componentes/Compania.astro';
+import Clientes from '../componentes/Clientes.astro';
+import Marcas from '../componentes/Marcas.astro';
+import Contacto from '../componentes/Contacto.astro';
+import Pie from '../componentes/Pie.astro';
+import type { Idioma } from '../datos/textos';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+---
+<Base idioma={idioma}>
+  <Intro idioma={idioma} />
+  <Encabezado idioma={idioma} />
+  <main id="contenido">
+    <Portada idioma={idioma} />
+    <Servicios idioma={idioma} />
+    <Huella idioma={idioma} />
+    <div id="resto">
+      <Compania idioma={idioma} />
+      <Clientes idioma={idioma} />
+      <Marcas idioma={idioma} />
+      <Contacto idioma={idioma} />
+      <Pie idioma={idioma} />
+    </div>
+  </main>
+</Base>
+<script>
+  import '../scripts/sitio.js';
+</script>

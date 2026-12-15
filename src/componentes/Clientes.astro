@@ -1,0 +1,10 @@
+---
+import Logos from './Logos.astro';
+import { textos, type Idioma } from '../datos/textos';
+import { clientes } from '../datos/logos';
+interface Props { idioma: Idioma }
+const t = textos[Astro.props.idioma].clientes;
+---
+<section class="seccion" id="clientes">
+  <Logos titulo={t.titulo} logos={clientes} sinNombre={t.sinNombre} />
+</section>

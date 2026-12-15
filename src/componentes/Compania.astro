@@ -1,0 +1,34 @@
+---
+import Logos from './Logos.astro';
+import { textos, type Idioma } from '../datos/textos';
+import { empresa } from '../datos/empresa';
+import { distintivos } from '../datos/logos';
+interface Props { idioma: Idioma }
+const t = textos[Astro.props.idioma].compania;
+const anios = new Date().getFullYear() - empresa.desde;
+const partes = t.parrafos.map((p) => p.split('{anios}'));
+---
+<section class="seccion" id="compania">
+  <div class="c-fila">
+    <div>
+      <h2 data-revelar>{t.titulo}</h2>
+      <p class="c-anios" data-revelar><b data-desde={empresa.desde}>{anios}</b><span>{t.anios}</span></p>
+    </div>
+    <div class="c-texto">
+      {partes.map((p) => <p data-revelar>{p[0]}{p.length > 1 && <><span data-desde={empresa.desde}>{anios}</span>{p[1]}</>}</p>)}
+    </div>
+  </div>
+  {[t.mision, t.vision].map(([nombre, texto]) => (
+    <div class="c-fila con-raya">
+      <h3 data-revelar>{nombre}</h3>
+      <div class="c-texto"><p data-revelar>{texto}</p></div>
+    </div>
+  ))}
+  <div class="c-bloque">
+    <h3 class="titulo-centrado" data-revelar>{t.valoresTitulo}</h3>
+    <ul class="valores" data-revelar-grupo>{t.valores.map((v, i) => <li style={`--i:${i}`}>{v}</li>)}</ul>
+  </div>
+  <div class="c-bloque">
+    <Logos titulo={t.distintivos} logos={distintivos} nivel="h3" grandes />
+  </div>
+</section>

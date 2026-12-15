@@ -1,0 +1,20 @@
+---
+import { textos, type Idioma } from '../datos/textos';
+import { crestas } from '../datos/crestas.js';
+interface Props { idioma: Idioma }
+const t = textos[Astro.props.idioma].huella;
+---
+<section class="paso-huella" id="huella" aria-label={t.nombre}>
+  <button class="lectura" type="button">
+    <span class="huella" aria-hidden="true">
+      <Fragment set:html={crestas('yema1')} />
+      <span class="h-azul" set:html={crestas('yema2')} />
+      <span class="h-scan"></span>
+    </span>
+    <span class="h-texto" aria-live="polite">
+      <span class="t1"><span class="con-raton">{t.clic}</span><span class="con-dedo">{t.toque}</span></span>
+      <span class="t2">{t.lee}</span>
+      <span class="t3">✓ {t.listo}</span>
+    </span>
+  </button>
+</section>

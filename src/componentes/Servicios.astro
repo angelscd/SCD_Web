@@ -1,0 +1,40 @@
+---
+import { textos, type Idioma } from '../datos/textos';
+import { servicios, DESCRIPCIONES_CONFIRMADAS } from '../datos/servicios';
+import { foto } from '../datos/imagenes';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const ORDEN = [3, 7, 1, 10, 5, 0, 8, 2, 11, 4, 9, 6];
+const cam = (i: number) => `Cam ${String(i + 1).padStart(2, '0')}`;
+---
+<section class="seccion servicios" id="servicios">
+  <h2 data-revelar>{t.servicios.titulo}</h2>
+  <div class="muro" id="muro">
+    {servicios.map((s, i) => (
+      <button class="feed" type="button" style={`--orden:${ORDEN[i]}`} data-foto={foto(s.foto, 1600, 1000)} data-texto={s[idioma][1]} data-cam={cam(i)}>
+        <span class="pantalla">
+          <img src={foto(s.foto, 560, 420)} alt="" loading="lazy" width="560" height="420" />
+          <span class="f-cam" aria-hidden="true">{cam(i)}</span>
+          <span class="f-nombre">{s[idioma][0]}</span>
+        </span>
+        <span class="marco" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    ))}
+  </div>
+</section>
+
+<dialog class="monitor" id="monitor" aria-labelledby="monitorNombre">
+  <img class="m-foto" alt="" />
+  <div class="m-ruido" aria-hidden="true"></div>
+  <div class="m-barra"><span class="rec" aria-hidden="true">● Rec</span><span id="monitorCam"></span><span class="m-hora" aria-hidden="true"></span>
+    <button class="redondo" type="button" data-monitor="cerrar" aria-label={t.servicios.cerrar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="m-texto" aria-live="polite">
+    <h3 id="monitorNombre"></h3>
+    <p><span id="monitorTexto"></span>{!DESCRIPCIONES_CONFIRMADAS && <> <span class="sello">{t.porConfirmar}</span></>}</p>
+  </div>
+  <div class="m-pasos">
+    <button class="redondo" type="button" data-monitor="-1" aria-label={t.servicios.anterior}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button>
+    <button class="redondo" type="button" data-monitor="1" aria-label={t.servicios.siguiente}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>

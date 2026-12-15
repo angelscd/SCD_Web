@@ -1,0 +1,44 @@
+---
+import '@fontsource/saira/latin-400.css';
+import '@fontsource/saira/latin-500.css';
+import '../estilos/global.css';
+import '../estilos/secciones.css';
+import { textos, type Idioma } from '../datos/textos';
+import { BOCETO } from '../datos/empresa';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma];
+const es = new URL('/', Astro.site).href, en = new URL('/en/', Astro.site).href;
+---
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{t.titulo}</title>
+    <meta name="description" content={t.descripcion} />
+    <meta name="theme-color" content="#070912" />
+    {BOCETO && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={idioma === 'es' ? es : en} />
+    <link rel="alternate" hreflang="es" href={es} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <link rel="alternate" hreflang="x-default" href={es} />
+    <link rel="icon" type="image/svg+xml" href="/icono.svg" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        var lee = function (donde, k) { try { return window[donde].getItem(k); } catch (e) { return null; } };
+        var quieta = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.classList.add('js');
+        if (!lee('localStorage', 'scd-intro') && !location.hash && !quieta) {
+          d.classList.add('con-intro');
+          setTimeout(function () { if (!window.__intro) d.classList.remove('con-intro'); }, 5000);
+        }
+        if (!lee('sessionStorage', 'scd-huella') && !/^#(compania|clientes|marcas|contacto)$/.test(location.hash)) d.classList.add('con-huella', 'bloqueado');
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

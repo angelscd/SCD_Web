@@ -1,0 +1,14 @@
+---
+import type { Logo } from '../datos/logos';
+interface Props { titulo: string; logos: Logo[]; sinNombre?: string; nivel?: 'h2' | 'h3'; grandes?: boolean }
+const { titulo, logos, sinNombre = '', nivel: Titulo = 'h2', grandes = false } = Astro.props;
+const ancho = (p: number) => `${Math.round(Math.min(1, Math.sqrt(0.27 * p)) * 1000) / 10}%`;
+---
+<Titulo class="titulo-centrado" data-revelar>{titulo}</Titulo>
+<ul class={grandes ? 'logos-grandes' : 'rejilla'} data-revelar-grupo>
+  {logos.map((l, i) => (
+    <li style={`--i:${(i % 8) + Math.floor(i / 8)}`}>
+      <img src={l.logo} alt={l.nombre ?? sinNombre} loading="lazy" style={`${grandes ? '' : `width:${ancho(l.proporcion)};`}aspect-ratio:${l.proporcion.toFixed(3)}`} />
+    </li>
+  ))}
+</ul>

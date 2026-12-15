@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../imagenes/logo-claro.png';
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import { textos, type Idioma } from '../datos/textos';
+import { empresa } from '../datos/empresa';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = textos[idioma].contacto;
+const [usuario, dominio] = empresa.correo.split('@');
+const rad = (d: number) => (d * Math.PI) / 180;
+const p = (R: number, g: number) => `${(46 + R * Math.cos(rad(g))).toFixed(1)} ${(78 + R * Math.sin(rad(g))).toFixed(1)}`;
+---
+<section class="contacto" id="contacto">
+  <div class="contacto-cuerpo">
+    <div class="contacto-texto">
+      <h2>{t.titulo}</h2>
+      <p>{t.texto}</p>
+      <div class="acciones-contacto">
+        <a class="boton" href={empresa.comoLlegar} target="_blank" rel="noopener">{t.comoLlegar}</a>
+        <button class="boton" type="button" id="verMapa">{t.verMapa}</button>
+        <BotonWhatsApp idioma={idioma} />
+      </div>
+    </div>
+    <div class="zona-credencial">
+      <svg class="lector" viewBox="0 0 120 200" aria-hidden="true">
+        <rect class="l" x="6" y="6" width="108" height="188" rx="24" /><rect class="l fina" x="20" y="22" width="80" height="112" rx="12" />
+        {[12, 21, 30].map((R) => <path class="l onda" d={`M${p(R, -48)} A${R} ${R} 0 0 1 ${p(R, 48)}`} />)}
+        <circle class="relleno" cx="46" cy="78" r="3.5" />
+        <text class="relleno" x="60" y="160" text-anchor="middle">{empresa.corto}</text>
+        <rect class="led" x="36" y="174" width="48" height="6" rx="3" />
+      </svg>
+      <p class="l-texto" aria-hidden="true">✓ {t.concedido}</p>
+      <div class="credencial">
+        <div class="cara dorso">
+          <span class="ranura" aria-hidden="true"></span>
+          <Image class="cred-logo" src={logo} alt="" height={96} />
+          <dl>
+            <div><dt>{t.whatsapp}</dt><dd><a href={empresa.whatsapp.enlace} target="_blank" rel="noopener">{empresa.whatsapp.texto}</a></dd></div>
+            <div><dt>{t.telefono}</dt><dd><a href={empresa.telefono.enlace}>{empresa.telefono.texto}</a></dd></div>
+            <div><dt>{t.correo}</dt><dd><a href={`mailto:${empresa.correo}`}>{usuario}@<wbr />{dominio}</a></dd></div>
+            <div><dt>{t.direccion}</dt><dd>{empresa.direccion.map((d) => <span class="linea">{d}</span>)}</dd></div>
+          </dl>
+        </div>
+        <div class="cara frente" aria-hidden="true"><span class="ranura"></span><span class="chip"></span><b>{empresa.corto}</b></div>
+      </div>
+    </div>
+    <div class="mapa" data-mapa={empresa.mapa} data-titulo={t.mapa}></div>
+  </div>
+</section>

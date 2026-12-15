@@ -1,0 +1,10 @@
+---
+import { textos, type Idioma } from '../datos/textos';
+interface Props { idioma: Idioma }
+const t = textos[Astro.props.idioma].intro;
+---
+<div id="intro">
+  <canvas id="lienzoIntro" aria-hidden="true"></canvas>
+  <p class="pista" id="pista" aria-hidden="true" data-raton={t.raton} data-toque={t.toque}></p>
+  <button class="saltar" id="saltar" type="button" data-saltar={t.saltar} data-volver={t.volverSitio}>{t.saltar}</button>
+</div>

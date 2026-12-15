@@ -1,0 +1,10 @@
+---
+import Logos from './Logos.astro';
+import { textos, type Idioma } from '../datos/textos';
+import { marcas } from '../datos/logos';
+interface Props { idioma: Idioma }
+const t = textos[Astro.props.idioma].marcas;
+---
+<section class="seccion marcas" id="marcas">
+  <Logos titulo={t.titulo} logos={marcas} />
+</section>

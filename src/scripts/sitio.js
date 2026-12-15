@@ -1,0 +1,72 @@
+import { monitor } from './monitor.js';
+import { huella, desbloquea } from './huella.js';
+
+const raiz = document.documentElement;
+const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
+
+const hero = $('#inicio');
+const revela = () => { hero.classList.remove('lejos'); hero.classList.add('revelado'); };
+const sinIntro = () => { raiz.classList.remove('con-intro'); revela(); };
+if (raiz.classList.contains('con-intro')) import('./intro.js').then((m) => m.entrar()).catch(sinIntro);
+else requestAnimationFrame(revela);
+$('#volverCamara').addEventListener('click', (ev) => import('./intro.js').then((m) => m.volverCamara(ev)));
+
+const encabezado = $('#encabezado'), abreMenu = $('.abre-menu');
+new IntersectionObserver(([e]) => encabezado.classList.toggle('solido', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(hero);
+const menu = (abierto) => { encabezado.classList.toggle('abierto', abierto); abreMenu.setAttribute('aria-expanded', abierto); };
+abreMenu.addEventListener('click', () => menu(!encabezado.classList.contains('abierto')));
+addEventListener('keydown', (ev) => { if (ev.key === 'Escape') menu(false); });
+
+const libera = (hash) => { if (hash.length > 1 && $('#resto').querySelector(hash)) desbloquea(); };
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest('a[href^="#"]');
+  if (a) { menu(false); libera(a.hash); }
+}, true);
+addEventListener('hashchange', () => { if (raiz.classList.contains('bloqueado')) { libera(location.hash); $(location.hash || '#inicio')?.scrollIntoView(); } });
+
+const p2 = (x) => String(x).padStart(2, '0');
+const hora = () => { const d = new Date(); return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`; };
+let portadaVisible = true;
+new IntersectionObserver(([e]) => { portadaVisible = e.isIntersecting; tic(); }).observe(hero);
+function tic() {
+  if (portadaVisible) $('#reloj').textContent = hora();
+  if ($('#monitor').open) $('.m-hora').textContent = hora();
+}
+tic(); setInterval(tic, 1000);
+
+const alVer = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); alVer.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+$$('[data-revelar],[data-revelar-grupo]').forEach((x) => alVer.observe(x));
+$$('[data-desde]').forEach((x) => { x.textContent = new Date().getFullYear() - x.dataset.desde; });
+
+addEventListener('load', () => setTimeout(() => raiz.classList.add('suave'), 300));
+
+monitor(tic);
+huella();
+
+const contacto = $('#contacto');
+const cerca = new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return;
+  cerca.disconnect();
+  import('./acceso.js').then((m) => m.acceso(contacto)).catch(() => contacto.classList.add('hecho'));
+}, { rootMargin: '100% 0px' });
+cerca.observe(contacto);
+
+const mapa = $('.mapa');
+$('#verMapa').addEventListener('click', (ev) => {
+  const f = document.createElement('iframe');
+  f.src = mapa.dataset.mapa; f.title = mapa.dataset.titulo; f.referrerPolicy = 'no-referrer-when-downgrade';
+  mapa.replaceChildren(f); ev.target.style.display = 'none';
+  f.scrollIntoView({ block: 'center' });
+});
+
+const deCero = $('#deCero');
+if (deCero) {
+  const empieza = () => {
+    try { localStorage.removeItem('scd-intro'); sessionStorage.removeItem('scd-huella'); } catch {}
+    history.replaceState(null, '', location.pathname);
+    history.scrollRestoration = 'manual';
+    location.reload();
+  };
+  deCero.addEventListener('click', empieza);
+  addEventListener('keydown', (ev) => { if (ev.key.toLowerCase() === 'r' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.repeat) empieza(); });
+}

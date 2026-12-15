@@ -1,0 +1,6 @@
+---
+import { textos, type Idioma } from '../datos/textos';
+import { empresa } from '../datos/empresa';
+interface Props { idioma: Idioma }
+---
+<a class="boton principal" href={empresa.whatsapp.enlace} target="_blank" rel="noopener">{textos[Astro.props.idioma].portada.whatsapp}</a>
