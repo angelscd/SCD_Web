@@ -1,10 +1,23 @@
 ---
-import Logos from './Logos.astro';
 import { textos, type Idioma } from '../datos/textos';
 import { marcas } from '../datos/logos';
 interface Props { idioma: Idioma }
 const t = textos[Astro.props.idioma].marcas;
+// Abanico de credenciales en arco invertido: todas giran alrededor del centro del título,
+// así el título queda dentro del hueco del arco.
+const centro = (marcas.length - 1) / 2;
+const escala = (p: number) => Math.min(1, Math.max(0.78, 1.9 / Math.sqrt(p))).toFixed(3);
 ---
 <section class="seccion marcas" id="marcas">
-  <Logos titulo={t.titulo} logos={marcas} />
+  <div class="abanico" id="abanico">
+    <h2 class="abanico-titulo">{t.titulo}</h2>
+    <ul class="naipes">
+      {marcas.map((m, i) => (
+        <li class="naipe" tabindex="0" style={`--n:${((centro - i) / centro).toFixed(3)};--lejos:${Math.abs(i - centro).toFixed(1)};z-index:${10 - Math.round(Math.abs(i - centro))}`}>
+          <span class="ranura" aria-hidden="true"></span>
+          <img src={m.logo} alt={m.nombre ?? ''} loading="lazy" decoding="async" style={`--k:${escala(m.proporcion)};aspect-ratio:${m.proporcion.toFixed(3)}`} />
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>

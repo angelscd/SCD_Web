@@ -30,7 +30,7 @@ const p = (R: number, g: number) => `${(46 + R * Math.cos(rad(g))).toFixed(1)} $
         <text class="relleno" x="60" y="160" text-anchor="middle">{empresa.corto}</text>
         <rect class="led" x="36" y="174" width="48" height="6" rx="3" />
       </svg>
-      <p class="l-texto" aria-hidden="true">✓ {t.concedido}</p>
+      <p class="l-texto" aria-hidden="true"><svg class="palomita" viewBox="0 0 16 16"><path d="M2.5 8.5l3.6 3.5L13.5 4.5" /></svg>{t.concedido}</p>
       <div class="credencial">
         <div class="cara dorso">
           <span class="ranura" aria-hidden="true"></span>

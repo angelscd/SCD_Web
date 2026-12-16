@@ -43,8 +43,7 @@ export const textos = {
       comoLlegar: 'Cómo llegar', verMapa: 'Ver mapa', mapa: 'Mapa de la oficina de SCD',
       concedido: 'Acceso concedido',
     },
-    pie: { derechos: 'Todos los derechos reservados.' },
-    boceto: { deCero: 'Boceto: ver desde cero (tecla R)' },
+    pie: { derechos: 'Todos los derechos reservados.', redes: 'Conócenos' },
   },
   en: {
     titulo: 'Security Control And Designs S.A. de C.V. | Security equipment',
@@ -88,7 +87,6 @@ export const textos = {
       comoLlegar: 'Directions', verMapa: 'Show map', mapa: 'Map of the SCD office',
       concedido: 'Access granted',
     },
-    pie: { derechos: 'All rights reserved.' },
-    boceto: { deCero: 'Draft: start over (R key)' },
+    pie: { derechos: 'All rights reserved.', redes: 'Get to know us' },
   },
 } as const;

@@ -6,6 +6,12 @@ export function acceso(sec) {
 
   function termina() {
     sec.classList.add('hecho');
+    const cara = $('.dorso');
+    cara.addEventListener('pointermove', (ev) => {
+      const r = cara.getBoundingClientRect();
+      cara.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+      cara.style.setProperty('--my', `${ev.clientY - r.top}px`);
+    }, { passive: true });
     gsap.set([cred, lector, letrero, texto], { clearProps: 'all' });
   }
   function corre() {

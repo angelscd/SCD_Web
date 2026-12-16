@@ -6,10 +6,12 @@ import '../estilos/secciones.css';
 import { textos, type Idioma } from '../datos/textos';
 import { BOCETO } from '../datos/empresa';
 import { ruta } from '../datos/ruta';
+import { foto, FOTO_PORTADA } from '../datos/imagenes';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma];
 const es = new URL(ruta('/'), Astro.site).href, en = new URL(ruta('/en/'), Astro.site).href;
+const imagen = new URL(foto(FOTO_PORTADA, 1920, 1200), Astro.site).href;
 ---
 <!doctype html>
 <html lang={idioma}>
@@ -25,6 +27,16 @@ const es = new URL(ruta('/'), Astro.site).href, en = new URL(ruta('/en/'), Astro
     <link rel="alternate" hreflang="en" href={en} />
     <link rel="alternate" hreflang="x-default" href={es} />
     <link rel="icon" type="image/svg+xml" href={ruta('/icono.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Security Control And Designs" />
+    <meta property="og:title" content={t.titulo} />
+    <meta property="og:description" content={t.descripcion} />
+    <meta property="og:url" content={idioma === 'es' ? es : en} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_MX' : 'en_US'} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1200" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       (function () {
         var d = document.documentElement;

@@ -25,9 +25,11 @@ const cam = (i: number) => `Cam ${String(i + 1).padStart(2, '0')}`;
 </section>
 
 <dialog class="monitor" id="monitor" aria-labelledby="monitorNombre">
+<div class="m-pantalla">
+  <img class="m-mini" alt="" />
   <img class="m-foto" alt="" />
   <div class="m-ruido" aria-hidden="true"></div>
-  <div class="m-barra"><span class="rec" aria-hidden="true">● Rec</span><span id="monitorCam"></span><span class="m-hora" aria-hidden="true"></span>
+  <div class="m-barra"><span class="rec" aria-hidden="true">Rec</span><span id="monitorCam"></span><span class="m-hora" aria-hidden="true"></span>
     <button class="redondo" type="button" data-monitor="cerrar" aria-label={t.servicios.cerrar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <div class="m-texto" aria-live="polite">
     <h3 id="monitorNombre"></h3>
@@ -37,4 +39,7 @@ const cam = (i: number) => `Cam ${String(i + 1).padStart(2, '0')}`;
     <button class="redondo" type="button" data-monitor="-1" aria-label={t.servicios.anterior}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button>
     <button class="redondo" type="button" data-monitor="1" aria-label={t.servicios.siguiente}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button>
   </div>
+  <div class="m-blanco" aria-hidden="true"></div>
+</div>
+  <span class="m-punto" aria-hidden="true"></span>
 </dialog>

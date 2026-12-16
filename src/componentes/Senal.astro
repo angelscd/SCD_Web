@@ -1,0 +1,12 @@
+---
+// Texto que se enciende letra por letra como un letrero de neón.
+// Los lectores de pantalla leen el texto completo; las letras sueltas quedan ocultas para ellos.
+interface Props { texto: string; base?: number }
+const { texto, base = 0 } = Astro.props;
+const azar = (n: number) => { const x = Math.sin(n * 12.9898 + texto.length * 78.233) * 43758.5453; return x - Math.floor(x); };
+const palabras = texto.split(' ');
+let i = 0;
+---
+<span class="senal"><span class="sr-only">{texto}</span><span aria-hidden="true">{palabras.map((p, w) => (
+  <><span class="palabra">{[...p].map((c) => { const n = i++; return <span class="chispa" style={`--d:${Math.round(base + azar(n) * 650)}ms;--t:${Math.round(750 + azar(n + 97) * 450)}ms`}>{c}</span>; })}</span>{w < palabras.length - 1 && ' '}</>
+))}</span></span>

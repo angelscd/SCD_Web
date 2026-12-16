@@ -24,6 +24,11 @@ document.addEventListener('click', (ev) => {
 }, true);
 addEventListener('hashchange', () => { if (raiz.classList.contains('bloqueado')) { libera(location.hash); $(location.hash || '#inicio')?.scrollIntoView(); } });
 
+const enlaces = $$('#menu a[href^="#"]');
+const marcaActual = (id) => enlaces.forEach((a) => (a.hash === `#${id}` ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+const espia = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) marcaActual(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
+['inicio', ...enlaces.map((a) => a.hash.slice(1))].forEach((id) => { const s = document.getElementById(id); if (s) espia.observe(s); });
+
 const p2 = (x) => String(x).padStart(2, '0');
 const hora = () => { const d = new Date(); return `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`; };
 let portadaVisible = true;
@@ -40,7 +45,11 @@ $$('[data-desde]').forEach((x) => { x.textContent = new Date().getFullYear() - x
 
 addEventListener('load', () => setTimeout(() => raiz.classList.add('suave'), 300));
 
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) import('./mosaico.js').then((m) => m.mosaico($('#muro'))).catch(() => {});
 monitor(tic);
+const abanico = $('#abanico');
+new IntersectionObserver(([e], io) => { if (e.isIntersecting) { abanico.classList.add('abierto'); io.disconnect(); } }, { threshold: 0.45 }).observe(abanico);
+import('./carrusel.js').then((m) => m.carrusel($('#clientes'))).catch(() => {});
 huella();
 
 const contacto = $('#contacto');
@@ -58,15 +67,3 @@ $('#verMapa').addEventListener('click', (ev) => {
   mapa.replaceChildren(f); ev.target.style.display = 'none';
   f.scrollIntoView({ block: 'center' });
 });
-
-const deCero = $('#deCero');
-if (deCero) {
-  const empieza = () => {
-    try { localStorage.removeItem('scd-intro'); sessionStorage.removeItem('scd-huella'); } catch {}
-    history.replaceState(null, '', location.pathname);
-    history.scrollRestoration = 'manual';
-    location.reload();
-  };
-  deCero.addEventListener('click', empieza);
-  addEventListener('keydown', (ev) => { if (ev.key.toLowerCase() === 'r' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.repeat) empieza(); });
-}

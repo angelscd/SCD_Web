@@ -1,10 +1,28 @@
 ---
-import Logos from './Logos.astro';
 import { textos, type Idioma } from '../datos/textos';
 import { clientes } from '../datos/logos';
 interface Props { idioma: Idioma }
 const t = textos[Astro.props.idioma].clientes;
+// Dos cintas que corren en sentidos opuestos; cada logo se escala para que todos pesen parecido a la vista
+const mitad = Math.ceil(clientes.length / 2);
+const filas = [clientes.slice(0, mitad), clientes.slice(mitad)];
+const escala = (p: number) => Math.min(1, Math.max(0.42, 1 / Math.sqrt(p))).toFixed(3);
 ---
-<section class="seccion" id="clientes">
-  <Logos titulo={t.titulo} logos={clientes} sinNombre={t.sinNombre} />
+<section class="seccion clientes" id="clientes">
+  <h2 class="titulo-centrado" data-revelar>{t.titulo}</h2>
+  <div class="cintas" data-revelar>
+    {filas.map((fila, f) => (
+      <div class="cinta" data-dir={f === 0 ? '1' : '-1'}>
+        <div class="cinta-pista">
+          {[0, 1].map((copia) => (
+            <ul class="cinta-lista" aria-hidden={copia ? 'true' : undefined}>
+              {fila.map((l) => (
+                <li><img src={l.logo} alt={copia ? '' : (l.nombre ?? t.sinNombre)} loading="lazy" decoding="async" draggable="false" style={`--k:${escala(l.proporcion)};aspect-ratio:${l.proporcion.toFixed(3)}`} /></li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
 </section>
