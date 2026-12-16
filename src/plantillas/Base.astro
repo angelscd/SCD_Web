@@ -1,6 +1,7 @@
 ---
 import '@fontsource/saira/latin-400.css';
 import '@fontsource/saira/latin-500.css';
+import '@fontsource/audiowide/latin-400.css';
 import '../estilos/global.css';
 import '../estilos/secciones.css';
 import { textos, type Idioma } from '../datos/textos';
@@ -40,14 +41,20 @@ const imagen = new URL(foto(FOTO_PORTADA, 1920, 1200), Astro.site).href;
     <script is:inline>
       (function () {
         var d = document.documentElement;
-        var lee = function (donde, k) { try { return window[donde].getItem(k); } catch (e) { return null; } };
         var quieta = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (nav && nav.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        if (!location.hash) scrollTo(0, 0);
+        var cambio = false;
+        try { cambio = sessionStorage.getItem('scd-idioma') === '1'; sessionStorage.removeItem('scd-idioma'); } catch (e) {}
+        if (nav && nav.type === 'reload') cambio = false;
         d.classList.add('js');
-        if (!lee('localStorage', 'scd-intro') && !location.hash && !quieta) {
+        if (!cambio && !location.hash && !quieta) {
           d.classList.add('con-intro');
           setTimeout(function () { if (!window.__intro) d.classList.remove('con-intro'); }, 5000);
         }
-        if (!lee('sessionStorage', 'scd-huella') && !/^#(compania|clientes|marcas|contacto)$/.test(location.hash)) d.classList.add('con-huella', 'bloqueado');
+        if (!cambio && !/^#(compania|clientes|marcas|contacto)$/.test(location.hash)) d.classList.add('con-huella', 'bloqueado');
       })();
     </script>
   </head>

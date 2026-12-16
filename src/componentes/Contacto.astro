@@ -7,6 +7,7 @@ import { empresa } from '../datos/empresa';
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const t = textos[idioma].contacto;
+const inicial = empresa.sucursales.find((s) => s.matriz) ?? empresa.sucursales[0];
 const [usuario, dominio] = empresa.correo.split('@');
 const rad = (d: number) => (d * Math.PI) / 180;
 const p = (R: number, g: number) => `${(46 + R * Math.cos(rad(g))).toFixed(1)} ${(78 + R * Math.sin(rad(g))).toFixed(1)}`;
@@ -17,9 +18,36 @@ const p = (R: number, g: number) => `${(46 + R * Math.cos(rad(g))).toFixed(1)} $
       <h2>{t.titulo}</h2>
       <p>{t.texto}</p>
       <div class="acciones-contacto">
-        <a class="boton" href={empresa.comoLlegar} target="_blank" rel="noopener">{t.comoLlegar}</a>
-        <button class="boton" type="button" id="verMapa">{t.verMapa}</button>
+        <button class="boton" type="button" id="verMapa" aria-controls="mapaSucursal" aria-expanded="false"
+          data-ver={t.verMapa} data-ocultar={t.ocultarMapa}><span class="vm-accion">{t.verMapa}</span> · <span class="vm-nombre">{inicial.corto}</span></button>
         <BotonWhatsApp idioma={idioma} />
+      </div>
+      <div class="sucursales">
+        <div class="s-cab">
+          <h3>{t.sucursales}</h3>
+          <p class="s-estado" aria-hidden="true">
+            <span class="e1">{t.localizando}</span>
+            <span class="e2"><svg class="palomita" viewBox="0 0 16 16"><path d="M2.5 8.5l3.6 3.5L13.5 4.5" /></svg>{t.localizadas}</span>
+          </p>
+        </div>
+        <ul>
+          {empresa.sucursales.map((s, i) => (
+            <li class:list={['sucursal', { matriz: s.matriz, activa: s === inicial, 'con-mapa': !!s.embed }]} style={`--i:${i}`}
+              data-embed={s.embed || undefined} data-nombre={s.corto} data-titulo={`${t.mapa} · ${s.ciudad}`}>
+              <span class="s-scan" aria-hidden="true"></span>
+              <span class="s-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle pathLength="1" cx="12" cy="9.5" r="2.5" /></svg></span>
+              <span class="s-cuerpo">
+                {s.embed
+                  ? <button class="s-sel" type="button" aria-pressed={s === inicial ? 'true' : 'false'} aria-controls="mapaSucursal"><b>{s.ciudad}</b><span class="sr-only"> · {t.verMapa}</span></button>
+                  : <b>{s.ciudad}</b>}
+                {s.matriz && <span class="s-tag">{t.matriz}</span>}
+                <span class="s-region">{s.region === s.ciudad ? s.pais : `${s.region}, ${s.pais}`}</span>
+                {s.direccion.length > 0 && <span class="s-dir">{s.direccion.join(' · ')}</span>}
+                {s.mapa && <a class="s-maps" href={s.mapa} target="_blank" rel="noopener">{t.enMaps} <span aria-hidden="true">↗</span></a>}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
     <div class="zona-credencial">
@@ -45,6 +73,6 @@ const p = (R: number, g: number) => `${(46 + R * Math.cos(rad(g))).toFixed(1)} $
         <div class="cara frente" aria-hidden="true"><span class="ranura"></span><span class="chip"></span><b>{empresa.corto}</b></div>
       </div>
     </div>
-    <div class="mapa" data-mapa={empresa.mapa} data-titulo={t.mapa}></div>
+    <div class="mapa" id="mapaSucursal"></div>
   </div>
 </section>

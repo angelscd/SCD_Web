@@ -19,7 +19,6 @@ function cerrarIntro(n,fundido){
   if(n!==vuelta)return;
   revelarSitio();camActual=null;intro.classList.remove('listo');
   detras.forEach(x=>x.inert=false);
-  try{localStorage.setItem('scd-intro','1');}catch(_){}
   const fin=()=>{if(n===vuelta)raiz.classList.remove('con-intro');};
   if(!fundido){fin();return;}
   intro.classList.add('fundido');setTimeout(fin,850);

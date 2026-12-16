@@ -7,26 +7,52 @@ interface Props { idioma: Idioma }
 const t = textos[Astro.props.idioma].compania;
 const anios = new Date().getFullYear() - empresa.desde;
 const partes = t.parrafos.map((p) => p.split('{anios}'));
+const datos = t.datos.map((d) => d.replace('{desde}', String(empresa.desde)));
+const paneles = [
+  { titulo: t.mision[0], texto: t.mision[1], icono: 'mira' },
+  { titulo: t.vision[0], texto: t.vision[1], icono: 'ojo' },
+];
 ---
 <section class="seccion" id="compania">
   <div class="c-fila">
     <div>
       <h2 data-revelar>{t.titulo}</h2>
       <p class="c-anios" data-revelar><b data-desde={empresa.desde}>{anios}</b><span>{t.anios}</span></p>
+      <ul class="c-datos" data-revelar-grupo>{datos.map((d, i) => <li style={`--i:${i}`}>{d}</li>)}</ul>
     </div>
     <div class="c-texto">
       {partes.map((p) => <p data-revelar>{p[0]}{p.length > 1 && <><span data-desde={empresa.desde}>{anios}</span>{p[1]}</>}</p>)}
     </div>
   </div>
-  {[t.mision, t.vision].map(([nombre, texto]) => (
-    <div class="c-fila con-raya">
-      <h3 data-revelar>{nombre}</h3>
-      <div class="c-texto"><p data-revelar>{texto}</p></div>
+
+  <div class="c-mv" data-revelar-grupo>
+    {paneles.map((p, i) => (
+      <article class="mv" style={`--i:${i * 3}`}>
+        <span class="mv-esq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="mv-cab">
+          {p.icono === 'mira'
+            ? <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" /><circle cx="24" cy="24" r="5" /><path d="M24 2v12M24 34v12M2 24h12M34 24h12" /></svg>
+            : <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z" /><circle cx="24" cy="24" r="7" /><circle cx="24" cy="24" r="2" /></svg>}
+          <h3>{p.titulo}</h3>
+        </div>
+        <p>{p.texto}</p>
+      </article>
+    ))}
+  </div>
+
+  <div class="c-bloque v-bloque">
+    <div class="v-cab" data-revelar>
+      <h3>{t.valoresTitulo}</h3>
+      <p>{t.valoresLema}</p>
     </div>
-  ))}
-  <div class="c-bloque">
-    <h3 class="titulo-centrado" data-revelar>{t.valoresTitulo}</h3>
-    <ul class="valores" data-revelar-grupo>{t.valores.map((v, i) => <li style={`--i:${i}`}>{v}</li>)}</ul>
+    <ul class="valores" data-revelar-grupo>
+      {t.valores.map((v, i) => (
+        <li style={`--i:${i}`}>
+          <span class="v-nombre">{v}</span>
+          <svg class="v-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.6 3.5L13.5 4.5" /></svg>
+        </li>
+      ))}
+    </ul>
   </div>
   <div class="c-bloque">
     <Logos titulo={t.distintivos} logos={distintivos} nivel="h3" grandes />

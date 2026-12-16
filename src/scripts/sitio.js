@@ -1,5 +1,5 @@
 import { monitor } from './monitor.js';
-import { huella, desbloquea } from './huella.js';
+import { huella, desbloquea, quitaHuella } from './huella.js';
 
 const raiz = document.documentElement;
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
@@ -17,10 +17,11 @@ const menu = (abierto) => { encabezado.classList.toggle('abierto', abierto); abr
 abreMenu.addEventListener('click', () => menu(!encabezado.classList.contains('abierto')));
 addEventListener('keydown', (ev) => { if (ev.key === 'Escape') menu(false); });
 
-const libera = (hash) => { if (hash.length > 1 && $('#resto').querySelector(hash)) desbloquea(); };
+const libera = (hash) => { if (hash.length > 1 && $('#resto').querySelector(hash)) { desbloquea(); quitaHuella(); } };
 document.addEventListener('click', (ev) => {
   const a = ev.target.closest('a[href^="#"]');
   if (a) { menu(false); libera(a.hash); }
+  if (ev.target.closest('a.idioma')) try { sessionStorage.setItem('scd-idioma', '1'); } catch {}
 }, true);
 addEventListener('hashchange', () => { if (raiz.classList.contains('bloqueado')) { libera(location.hash); $(location.hash || '#inicio')?.scrollIntoView(); } });
 
@@ -60,10 +61,31 @@ const cerca = new IntersectionObserver(([e]) => {
 }, { rootMargin: '100% 0px' });
 cerca.observe(contacto);
 
-const mapa = $('.mapa');
-$('#verMapa').addEventListener('click', (ev) => {
-  const f = document.createElement('iframe');
-  f.src = mapa.dataset.mapa; f.title = mapa.dataset.titulo; f.referrerPolicy = 'no-referrer-when-downgrade';
-  mapa.replaceChildren(f); ev.target.style.display = 'none';
-  f.scrollIntoView({ block: 'center' });
+// Mapa por sucursal: cada tarjeta con mapa se puede elegir; "Ver mapa" muestra la elegida.
+const mapa = $('#mapaSucursal'), verMapa = $('#verMapa');
+let activa = $('.sucursal.activa'), marco = null;
+const pon = (suc) => {
+  if (!marco) {
+    marco = document.createElement('iframe');
+    marco.referrerPolicy = 'no-referrer-when-downgrade';
+    marco.loading = 'lazy';
+    mapa.replaceChildren(marco);
+  }
+  marco.src = suc.dataset.embed; marco.title = suc.dataset.titulo;
+  mapa.classList.remove('cambia'); void mapa.offsetWidth; mapa.classList.add('cambia');
+};
+const abierto = () => verMapa.getAttribute('aria-expanded') === 'true';
+verMapa.addEventListener('click', () => {
+  const abre = !abierto();
+  verMapa.setAttribute('aria-expanded', abre);
+  $('.vm-accion', verMapa).textContent = abre ? verMapa.dataset.ocultar : verMapa.dataset.ver;
+  mapa.hidden = !abre;
+  if (abre) { pon(activa); mapa.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 });
+$$('.sucursal.con-mapa').forEach((suc) => $('.s-sel', suc).addEventListener('click', () => {
+  if (suc === activa) { if (!abierto()) verMapa.click(); return; }
+  activa.classList.remove('activa'); $('.s-sel', activa).setAttribute('aria-pressed', 'false');
+  activa = suc; suc.classList.add('activa'); $('.s-sel', suc).setAttribute('aria-pressed', 'true');
+  $('.vm-nombre', verMapa).textContent = suc.dataset.nombre;
+  if (abierto()) pon(suc); else verMapa.click();
+}));

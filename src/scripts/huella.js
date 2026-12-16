@@ -8,8 +8,22 @@ export function desbloquea() {
   raiz.classList.remove('bloqueado');
   puesta = true;
   seccion.classList.add('dibuja', 'escanea', 'concedido');
-  try { sessionStorage.setItem('scd-huella', '1'); } catch {}
 }
+
+// Una vez dentro, la huella sobra: se quita sin mover lo que se está viendo.
+export function quitaHuella() {
+  if (!raiz.classList.contains('con-huella')) return;
+  const ancla = document.getElementById('compania');
+  const antes = ancla.getBoundingClientRect().top;
+  raiz.classList.remove('con-huella');
+  const despues = ancla.getBoundingClientRect().top;
+  if (despues !== antes) scrollTo({ top: scrollY + despues - antes, behavior: 'instant' });
+}
+const alTerminarScroll = (fn) => {
+  let t = setTimeout(listo, 1600);
+  function listo() { clearTimeout(t); removeEventListener('scrollend', listo); fn(); }
+  addEventListener('scrollend', listo);
+};
 
 export function huella() {
   if (!raiz.classList.contains('con-huella')) return;
@@ -25,7 +39,7 @@ export function huella() {
     await espera(2350);
     seccion.classList.add('concedido');
     await espera(850);
-    desbloquea(); sigue();
+    desbloquea(); sigue(); alTerminarScroll(quitaHuella);
   });
 
   let ultimo = 0, y0 = 0;

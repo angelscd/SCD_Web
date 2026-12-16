@@ -24,7 +24,7 @@
 .pantalla::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.16) 2px 3px),linear-gradient(to top,rgba(4,6,12,.88),transparent 52%)}
 .f-cam,.f-nombre{position:absolute;z-index:1;left:16px}
 .f-cam{top:11px;font-size:var(--t-chico);letter-spacing:.06em;color:var(--claro);text-shadow:0 1px 4px #000}
-.f-nombre{right:16px;bottom:13px;font-size:clamp(1.2rem,1.75vw,1.7rem);line-height:1.12;color:#fff}
+.f-nombre{right:16px;bottom:13px;font-family:var(--fuente-logo);font-size:clamp(1rem,1.45vw,1.4rem);line-height:1.15;color:#fff}
 .marco i{position:absolute;z-index:2;width:22px;height:22px;border:0 solid var(--azul);opacity:0;transition:opacity .3s,transform .45s var(--suave)}
 .marco i:nth-child(1){top:8px;left:8px;border-width:2px 0 0 2px;transform:translate(-8px,-8px)}
 .marco i:nth-child(2){top:8px;right:8px;border-width:2px 2px 0 0;transform:translate(8px,-8px)}
@@ -93,8 +93,6 @@
 @media (hover:hover){.paso-huella:not(.escanea) .lectura:hover .huella path{stroke:#fff}.paso-huella:not(.escanea) .lectura:hover .t1{color:var(--azul)}}
 
 .c-fila{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(40px,7vw,120px);align-items:center}
-.c-fila.con-raya{border-top:1px solid var(--raya);margin-top:clamp(44px,5vw,76px);padding-top:clamp(32px,3.4vw,52px)}
-.c-fila h3{font-size:var(--t-titulo);line-height:1.02;color:var(--azul)}
 .c-texto{display:grid;gap:1.25em;align-content:start;max-width:40em;font-size:calc(var(--t-base) * 1.12);line-height:1.62;color:var(--claro);text-wrap:pretty}
 .c-fila:first-child{--arriba:clamp(28px,3.4vw,56px);--abajo:clamp(20px,2vw,34px)}
 .c-fila:first-child .c-texto{padding-top:calc(1.02 * var(--t-titulo) + var(--arriba) - var(--abajo) - 1.12 * var(--t-medio))}
@@ -102,11 +100,11 @@
 .c-anios b{display:block;font-size:min(29vw,36rem);line-height:.74;letter-spacing:-.04em;margin-left:-.09em;color:var(--azul);font-variant-numeric:tabular-nums}
 .c-anios span{display:block;margin-top:var(--abajo);font-size:var(--t-medio);line-height:1.12}
 .c-bloque{margin-top:clamp(88px,10vw,160px)}
-.con-raya + .c-bloque{border-top:1px solid var(--raya);margin-top:clamp(44px,5vw,76px);padding-top:clamp(64px,7vw,110px)}
+.c-mv + .c-bloque{margin-top:clamp(56px,6vw,96px)}
 @media (max-width:860px){.c-fila{grid-template-columns:1fr}.c-fila:first-child .c-texto{padding-top:0}.c-anios b{font-size:min(84vw,26rem)}.c-texto{line-height:1.55}}
 
 .titulo-centrado{text-align:center;font-size:var(--t-titulo);line-height:1.02;margin-bottom:clamp(28px,3.6vw,52px)}
-.rejilla,.logos-grandes,.valores{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.rejilla,.logos-grandes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
 .rejilla{--columnas:8}
 .rejilla li{display:grid;place-items:center;width:calc(100% / var(--columnas));aspect-ratio:164/112;padding:0 1.4%}
 .rejilla img,.logos-grandes img{height:auto;object-fit:fill}
@@ -115,8 +113,6 @@
 .logos-grandes{gap:28px clamp(28px,5vw,80px)}
 .logos-grandes li{width:min(270px,100%)}
 .logos-grandes img{width:100%}
-.valores{gap:.1em .9em;font-size:clamp(1.6rem,3.5vw,3.4rem);line-height:1.2;text-align:center;text-wrap:balance}
-.valores li:nth-child(odd){color:var(--azul)}
 .cintas{--alto-logo:clamp(60px,6.6vw,88px);display:grid;gap:clamp(18px,2.6vw,36px);margin-inline:calc(var(--margen) * -1)}
 .cinta{min-width:0;overflow:hidden;overflow:clip;cursor:grab;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
@@ -197,7 +193,7 @@ dd a{text-decoration:none}
 .l{fill:#000;stroke:var(--linea);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .fina{stroke-width:2.5;stroke-opacity:.5}
 .relleno{fill:var(--linea)}
-text.relleno{font-family:var(--fuente);font-weight:500;font-size:25px;letter-spacing:1px}
+text.relleno{font-family:var(--fuente-logo);font-weight:400;font-size:25px;letter-spacing:1px}
 .onda{fill:none;stroke:var(--onda,var(--linea));stroke-opacity:var(--onda-o,.35);transition:stroke .3s,stroke-opacity .3s}
 .led{fill:var(--led,#1d3654);transition:fill .3s}
 .concedido{--led:#3ddc84;--onda:#3ddc84;--onda-o:1}
@@ -230,3 +226,102 @@ text.relleno{font-family:var(--fuente);font-weight:500;font-size:25px;letter-spa
   .red:hover .red-nombre{opacity:1;translate:-50% 0}
 }
 .legal{margin:0 0 14px;font-size:var(--t-chico);color:var(--tenue)}
+
+/* Compañía: datos, paneles de misión y visión, lista de valores */
+.c-datos{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(22px,2.4vw,32px)}
+.c-datos li{font-size:var(--t-chico);letter-spacing:.1em;text-transform:uppercase;color:var(--claro);border:1px solid var(--raya);border-radius:999px;padding:6px 14px 6px 12px;white-space:nowrap}
+.c-datos li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:9px;border-radius:50%;background:var(--azul);box-shadow:0 0 8px var(--azul);vertical-align:.12em}
+.c-mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(56px,6vw,96px)}
+.mv{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,2.4vw,36px) clamp(22px,2.6vw,40px);border:1px solid var(--raya);border-radius:6px;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(45,156,255,.12),transparent 60%),rgba(255,255,255,.015);transition:border-color .45s var(--suave)}
+.mv::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);pointer-events:none}
+.mv-esq i{position:absolute;width:16px;height:16px;border:0 solid var(--azul);transition:transform .9s var(--suave),opacity .9s var(--suave);transition-delay:calc(var(--i,0) * 45ms + .35s)}
+.mv-esq i:nth-child(1){top:8px;left:8px;border-width:2px 0 0 2px}
+.mv-esq i:nth-child(2){top:8px;right:8px;border-width:2px 2px 0 0}
+.mv-esq i:nth-child(3){bottom:8px;left:8px;border-width:0 0 2px 2px}
+.mv-esq i:nth-child(4){bottom:8px;right:8px;border-width:0 2px 2px 0}
+.js .c-mv:not(.visto) .mv-esq i{opacity:0}
+.js .c-mv:not(.visto) .mv-esq i:nth-child(1){transform:translate(-18px,-18px)}
+.js .c-mv:not(.visto) .mv-esq i:nth-child(2){transform:translate(18px,-18px)}
+.js .c-mv:not(.visto) .mv-esq i:nth-child(3){transform:translate(-18px,18px)}
+.js .c-mv:not(.visto) .mv-esq i:nth-child(4){transform:translate(18px,18px)}
+.mv-cab{display:flex;align-items:center;gap:14px;margin-bottom:clamp(14px,1.4vw,20px)}
+.mv-cab svg{flex:none;width:clamp(30px,2.4vw,36px);height:auto;fill:none;stroke:var(--azul);stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(45,156,255,.45))}
+.mv h3{font-size:clamp(1.45rem,2.3vw,2.1rem);line-height:1;color:#fff}
+.mv p{font-size:var(--t-base);line-height:1.6;color:var(--claro);text-wrap:pretty}
+@media (hover:hover){.mv:hover{border-color:rgba(45,156,255,.55)}}
+.v-bloque{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px clamp(40px,7vw,120px);align-items:start}
+.v-cab h3{font-size:clamp(1.6rem,3vw,2.6rem);line-height:1}
+.v-cab p{margin-top:12px;max-width:18em;font-size:calc(var(--t-base) * 1.06);line-height:1.4;color:var(--medio)}
+.valores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}
+.valores li:nth-child(-n+2){border-top:1px solid var(--raya)}
+.valores li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(12px,1.2vw,16px) 6px;border-bottom:1px solid var(--raya);overflow:hidden;isolation:isolate}
+.valores li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(45,156,255,.16),rgba(45,156,255,0) 70%);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--suave)}
+.v-nombre{font-family:var(--fuente-logo);font-size:clamp(1rem,1.35vw,1.25rem);line-height:1.2;color:#fff;transition:transform .55s var(--suave),color .35s}
+.v-ok{flex:none;width:18px;height:18px;fill:none;stroke:var(--azul);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.35;transition:opacity .35s,transform .55s var(--suave)}
+@media (hover:hover){.valores li:hover::before{transform:scaleX(1)}.valores li:hover .v-nombre{transform:translateX(6px);color:var(--azul-vivo)}.valores li:hover .v-ok{opacity:1;transform:scale(1.15)}}
+@media (max-width:860px){.c-mv{grid-template-columns:1fr}.v-bloque{grid-template-columns:1fr}.valores{grid-template-columns:1fr}.valores li:nth-child(2){border-top:0}}
+
+/* Sucursales en Contacto: se "localizan" con un escaneo como el de la huella cuando la credencial concede el acceso */
+.sucursales{margin-top:clamp(28px,3vw,44px)}
+.s-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:12px}
+.sucursales h3{font-size:var(--t-chico);letter-spacing:.16em;text-transform:uppercase;color:var(--tenue)}
+.contacto-texto .s-estado{position:relative;display:grid;margin:0;font-size:.78rem;line-height:1.4;letter-spacing:.06em}
+.s-estado>span{grid-area:1/1;white-space:nowrap}
+.s-estado .e1{color:var(--azul-vivo)}
+.s-estado .e2{color:var(--verde);opacity:0}
+.sucursales ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sucursal{position:relative;isolation:isolate;overflow:hidden;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--raya);border-radius:10px;background:rgba(255,255,255,.02);
+  transition:border-color .35s var(--suave),background .35s var(--suave)}
+.sucursal.con-mapa{cursor:pointer}
+.sucursal.activa{border-color:var(--azul);background:rgba(45,156,255,.09)}
+.s-pin{position:relative;flex:none;display:block;width:20px;height:20px;margin-top:1px}
+.s-pin svg{display:block;width:20px;height:20px;fill:none;stroke:var(--azul);stroke-width:1.8;stroke-linejoin:round}
+.activa .s-pin svg path{fill:rgba(45,156,255,.22)}
+.s-pin::after{content:"";position:absolute;left:50%;top:44%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid var(--verde);opacity:0;pointer-events:none}
+.s-cuerpo{display:block;min-width:0}
+.sucursal b{font-family:var(--fuente-logo);font-weight:400;font-size:1rem;line-height:1.25;color:#fff}
+.s-sel{padding:0;text-align:left;font:inherit;color:inherit}
+.s-sel::after{content:"";position:absolute;inset:0;z-index:1}
+.s-sel:focus-visible{outline:0}
+.s-sel:focus-visible::after{outline:2px solid var(--azul);outline-offset:-2px;border-radius:10px}
+.s-region,.s-dir{display:block;font-size:.86rem;line-height:1.4;color:var(--medio)}
+.s-dir{margin-top:4px;color:var(--claro)}
+.s-tag{display:inline-block;margin-left:8px;padding:1px 8px;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--azul-vivo);border:1px solid rgba(45,156,255,.5);border-radius:999px;vertical-align:.18em}
+.s-maps{position:relative;z-index:2;display:inline-block;margin-top:8px;font-size:.78rem;letter-spacing:.04em;color:var(--azul-vivo);text-decoration:none}
+@media (hover:hover){.sucursal.con-mapa:not(.activa):hover{border-color:rgba(45,156,255,.6);background:rgba(45,156,255,.05)}.s-maps:hover{text-decoration:underline}}
+.s-scan{position:absolute;inset:0;z-index:-1;transform:translateY(-100%);opacity:0;border-bottom:2px solid var(--azul);background:linear-gradient(to bottom,transparent 55%,rgba(45,156,255,.2));pointer-events:none}
+.s-pin svg :is(path,circle){stroke-dasharray:1;stroke-dashoffset:0}
+
+/* Antes del acceso: tarjetas apagadas y el letrero buscando */
+.js .contacto:not(.concedido):not(.hecho) .sucursal{opacity:0}
+.js .contacto:not(.concedido):not(.hecho) .s-estado .e1{animation:graba 1.2s steps(1) infinite}
+/* Al conceder el acceso: cada tarjeta se enciende, la línea la recorre, el texto aparece tras ella y el pin se dibuja y confirma en verde */
+.js .contacto.concedido .sucursal{--d:calc(var(--i) * .32s);animation:s-entra .4s var(--suave) var(--d) both,s-ok 1s var(--suave) calc(var(--d) + 1.05s) both}
+.js .contacto.concedido .s-scan{animation:s-lee 1s cubic-bezier(.45,0,.25,1) calc(var(--d) + .1s) both}
+.js .contacto.concedido .s-cuerpo{animation:s-revela 1s cubic-bezier(.45,0,.25,1) calc(var(--d) + .1s) both}
+.js .contacto.concedido .s-pin svg :is(path,circle){animation:s-traza .85s var(--suave) calc(var(--d) + .15s) both,s-tinta .6s var(--suave) calc(var(--d) + 1.05s) both}
+.js .contacto.concedido .s-pin::after{animation:s-onda 1.1s cubic-bezier(.2,.7,.3,1) calc(var(--d) + 1.05s) both}
+.js .contacto.concedido .matriz .s-pin::after{animation:s-onda 1.1s cubic-bezier(.2,.7,.3,1) calc(var(--d) + 1.05s) both,s-onda-azul 2.4s cubic-bezier(.2,.7,.3,1) 3.4s infinite}
+.js .contacto.concedido .s-estado .e1{animation:graba 1.2s steps(1) 3,s-fuera .3s 2.4s both}
+.js .contacto.concedido .s-estado .e2{animation:s-dentro .45s var(--suave) 2.55s both}
+.js .contacto.hecho:not(.concedido) .s-estado .e1{opacity:0}
+.js .contacto.hecho:not(.concedido) .s-estado .e2{opacity:1}
+@keyframes s-entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes s-lee{0%{opacity:1;transform:translateY(-100%)}82%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+@keyframes s-revela{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -10% 0)}}
+@keyframes s-traza{from{stroke-dashoffset:1;stroke:#eef1f6}to{stroke-dashoffset:0;stroke:#eef1f6}}
+@keyframes s-tinta{0%{stroke:var(--verde)}100%{stroke:var(--azul)}}
+@keyframes s-ok{0%{box-shadow:inset 0 0 0 1px var(--verde),0 0 18px rgba(61,220,132,.28)}100%{box-shadow:inset 0 0 0 1px transparent,0 0 0 transparent}}
+@keyframes s-onda{0%{opacity:.9;transform:scale(.25)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes s-onda-azul{0%{opacity:.8;transform:scale(.25);border-color:var(--azul)}100%{opacity:0;transform:scale(1.9);border-color:var(--azul)}}
+@keyframes s-fuera{to{opacity:0}}
+@keyframes s-dentro{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Mapa de la sucursal elegida: al cambiar, una línea lo barre como en el lector */
+.mapa{position:relative;overflow:hidden;border-radius:14px}
+.mapa::after{content:"";position:absolute;inset:0;transform:translateY(-100%);border-bottom:2px solid var(--azul);background:linear-gradient(to bottom,rgba(7,9,18,.92) 70%,rgba(45,156,255,.25));pointer-events:none;opacity:0}
+.mapa.cambia::after{animation:mapa-barre 1.1s cubic-bezier(.45,0,.25,1) both}
+@keyframes mapa-barre{0%{opacity:1;transform:translateY(-100%)}35%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(100%)}}
+@media (max-width:520px){.sucursales ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.s-pin::after,.mapa::after{animation:none!important}}

@@ -1,6 +1,6 @@
 ---
 // Botones de redes sociales del pie. Solo aparecen las redes con enlace en datos/empresa.ts.
-import { siFacebook, siInstagram, siYoutube, siTiktok, siX, siGooglemaps } from 'simple-icons';
+import { siFacebook, siInstagram, siYoutube, siTiktok, siX } from 'simple-icons';
 import { textos, type Idioma } from '../datos/textos';
 import { empresa } from '../datos/empresa';
 interface Props { idioma: Idioma }
@@ -17,7 +17,6 @@ const items = [
   red('YouTube', empresa.redes.youtube, siYoutube.path, `#${siYoutube.hex}`),
   red('TikTok', empresa.redes.tiktok, siTiktok.path, '#eef1f6', '#05070f'),
   red('X', empresa.redes.x, siX.path, '#eef1f6', '#05070f'),
-  red(t.contacto.comoLlegar, empresa.comoLlegar, siGooglemaps.path, `#${siGooglemaps.hex}`),
 ].filter((r) => r.enlace);
 ---
 <div class="redes-bloque">
