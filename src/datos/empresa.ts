@@ -24,7 +24,12 @@ export const empresa = {
       mapa: 'https://www.google.com/maps/place/Security+Control+and+Designs,+S.A.+de+C.V./@21.0393364,-89.5995788,17z/data=!4m6!3m5!1s0x8f56779c0cbf8ef9:0xd00e937e7ae57dda!8m2!3d21.0393364!4d-89.5995788!16s%2Fg%2F11syxd7r22',
       embed: 'https://maps.google.com/maps?q=Security+Control+and+Designs+S.A.+de+C.V.,+Calle+11+283,+Santa+Gertrudis+Copo,+M%C3%A9rida,+Yuc.&z=16&output=embed',
     },
-    { ciudad: 'Querétaro', corto: 'Querétaro', region: 'Querétaro', pais: 'México', matriz: false, direccion: [] as string[], mapa: '', embed: '' },
+    {
+      ciudad: 'Querétaro', corto: 'Querétaro', region: 'Querétaro', pais: 'México', matriz: false,
+      direccion: ['Sierra de Tilaco 102 B, Zona Dos Extendida', 'Villas del Sol, C.P. 76046'],
+      mapa: 'https://www.google.com/maps/search/?api=1&query=20.5825512%2C-100.3786355',
+      embed: 'https://maps.google.com/maps?q=20.5825512,-100.3786355&z=17&output=embed',
+    },
     {
       ciudad: 'Bogotá', corto: 'Bogotá', region: 'Cundinamarca', pais: 'Colombia', matriz: false,
       direccion: ['Carrera 10 #15-39, Edificio Unión, Oficina 806'],
