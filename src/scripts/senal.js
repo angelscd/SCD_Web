@@ -1,4 +1,3 @@
-// Versión en el navegador de Senal.astro, para textos que cambian (el nombre en el monitor).
 export function senal(el, texto) {
   const sr = document.createElement('span');
   sr.className = 'sr-only'; sr.textContent = texto;

@@ -1,6 +1,5 @@
 ---
 import BotonWhatsApp from './BotonWhatsApp.astro';
-import Senal from './Senal.astro';
 import { textos, type Idioma } from '../datos/textos';
 import { foto, FOTO_PORTADA } from '../datos/imagenes';
 interface Props { idioma: Idioma }
@@ -16,8 +15,8 @@ const t = textos[idioma];
   </div>
   <div class="hero-texto">
     <h1 class="titular">
-      <span class="renglon"><span><Senal texto={t.portada.renglones[0]} /></span></span>
-      <span class="renglon"><span><Senal texto={t.portada.renglones[1]} base={180} /> <small><Senal texto={t.portada.sufijo} base={850} /></small></span></span>
+      <span class="renglon"><span>{t.portada.renglones[0]}</span></span>
+      <span class="renglon"><span>{t.portada.renglones[1]} <small>{t.portada.sufijo}</small></span></span>
     </h1>
     <p class="lado">{t.portada.lado}</p>
     <div class="acciones">
