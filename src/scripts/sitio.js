@@ -1,5 +1,6 @@
 import { monitor } from './monitor.js';
 import { huella, desbloquea, quitaHuella } from './huella.js';
+import { BOCETO } from '../datos/empresa';
 
 const raiz = document.documentElement;
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
@@ -89,3 +90,7 @@ $$('.sucursal.con-mapa').forEach((suc) => $('.s-sel', suc).addEventListener('cli
   $('.vm-nombre', verMapa).textContent = suc.dataset.nombre;
   if (abierto()) pon(suc); else verMapa.click();
 }));
+
+if (BOCETO) addEventListener('keydown', (ev) => {
+  if (ev.key.toLowerCase() === 'r' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.repeat) location.reload();
+});
